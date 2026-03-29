@@ -1,0 +1,216 @@
+local Translations = {
+    ["MSPLSAKEN v2"] = "MSPLSAKEN 第二代",
+    ["Key System"] = "密钥系统",
+    ["Authentication"] = "验证",
+    ["Enter Key"] = "输入密钥",
+    ["Insert your key here"] = "在此处输入你的密钥",
+    ["Get key(Link)"] = "获取密钥（链接）",
+    ["Check Key"] = "验证密钥",
+    ["How to Get Key"] = "如何获取密钥",
+    ["Free"] = "免费",
+    ["Forsaken"] = "遗弃模式",
+    ["Bite by Night"] = "夜咬",
+    ["Discord"] = "Discord",
+    ["Search"] = "搜索",
+    ["Toggle"] = "开关",
+    ["Lock"] = "锁定",
+    ["Game: Ugc"] = "游戏: Ugc",
+    ["Version: v2.0.1"] = "版本: v2.0.1",
+    ["Settings"] = "设置",
+    ["UI Settings and Some features"] = "UI设置及部分功能",
+    ["Info"] = "信息",
+    ["user"] = "用户",
+    ["HWID"] = "硬件ID",
+    ["use time"] = "使用时长",
+    ["minutes"] = "分钟",
+    ["country"] = "国家/地区",
+    ["zh-cn"] = "中国",
+    ["Player Name"] = "玩家名",
+    ["Exploit"] = "注入器",
+    ["Delta"] = "Delta",
+    ["Subject"] = "主题",
+    ["Background"] = "背景",
+    ["Main"] = "主色调",
+    ["Accent"] = "强调色",
+    ["Outline"] = "轮廓",
+    ["Font"] = "字体",
+    ["Code"] = "代码字体",
+    ["ThemeList"] = "主题列表",
+    ["Default"] = "默认",
+    ["Set default"] = "设置为默认",
+    ["UI Settings"] = "UI设置",
+    ["Keybind"] = "快捷键",
+    ["Unlock FPS"] = "解锁帧率",
+    ["Custom cursor"] = "自定义光标",
+    ["Notify side"] = "通知位置",
+    ["Right"] = "右侧",
+    ["UI size"] = "UI大小",
+    ["Menu"] = "菜单",
+    ["RightShift"] = "右Shift键",
+    ["Unload UI"] = "卸载UI",
+    ["Configuration"] = "配置",
+    ["Config name"] = "配置名称",
+    ["Create config"] = "创建配置",
+    ["Config list"] = "配置列表",
+    ["Load config"] = "加载配置",
+    ["Overwrite config"] = "覆盖配置",
+    ["Warning"] = "警告",
+    ["Key system is under maintenance"] = "密钥系统正在维护中",
+    ["Name"] = "名称",
+    ["Create"] = "创建",
+    ["Theme"] = "主题",
+    ["load"] = "加载",
+    ["Cover"] = "覆盖",
+    ["Delete"] = "删除",
+    ["Set as default"] = "设置为默认",
+    ["Reset to default values"] = "恢复默认值",
+    ["Delete config"] = "删除配置",
+    ["Refresh list"] = "刷新列表",
+    ["Set as autoload"] = "设置为自动加载",
+    ["Reset autoload"] = "重置自动加载",
+    ["Current autoload config: none"] = "当前自动加载配置: 无",
+    ["Msploit v2"] = "Msploit 第二代",
+    ["Home"] = "主页",
+    ["msploit home"] = "Msploit主页",
+    ["Welcome"] = "欢迎",
+    ["TonightWish you"] = "今晚祝你",
+    ["Acknowledgments"] = "鸣谢",
+    ["Add FuseBox ESP"] = "添加保险丝盒透视",
+    ["Fix Aimbot Problem"] = "修复自瞄问题",
+    ["Owner"] = "所有者",
+    ["Develops"] = "开发",
+    ["provider"] = "提供者",
+    ["Visuals and part Function"] = "视觉及部分功能",
+    ["Visuals"] = "视觉",
+    ["Killer ESP"] = "杀手透视",
+    ["Survivor ESP"] = "幸存者透视",
+    ["Generator ESP"] = "发电机透视",
+    ["Battery ESP"] = "电池透视",
+    ["FuseBox ESP"] = "保险丝盒透视",
+    ["Field of View"] = "视野",
+    ["Enable Field of View"] = "启用视野修改",
+    ["Fullbright"] = "全屏亮度",
+    ["No Shadows"] = "关闭阴影",
+    ["No Fog"] = "关闭雾气",
+    ["Auto"] = "自动",
+    ["Auto Exit"] = "自动退出",
+    ["Auto Block Door"] = "自动堵门",
+    ["Player"] = "玩家",
+    ["Speed hack"] = "速度修改",
+    ["Springtrap Aimbot"] = "Springtrap自瞄",
+    ["Infinite Stamina"] = "无限体力",
+    ["Fast Interact"] = "快速交互",
+    ["It might cause some bugs, but you can use it if you want."] = "可能会导致部分bug，如需要可使用。",
+    ["Auto Fix Generator"] = "自动修发电机",
+    ["Repair Interval"] = "修理间隔",
+    ["Misc"] = "杂项",
+    ["Died"] = "死亡",
+    ["Addons"] = "插件",
+    ["External features"] = "外部功能"
+}
+
+local function translateText(text)
+    if not text or type(text) ~= "string" then return text end
+    if Translations[text] then return Translations[text] end
+    local translated = text
+    for en, cn in pairs(Translations) do
+        translated = translated:gsub(en, cn)
+    end
+    return translated
+end
+
+local translatedElements = {}
+local originalTexts = {}
+
+local function safeTranslateElement(element)
+    if translatedElements[element] then return end
+    
+    pcall(function()
+        if element:IsA("TextLabel") or element:IsA("TextButton") or element:IsA("TextBox") then
+            local currentText = element.Text
+            if currentText and currentText ~= "" then
+                if not originalTexts[element] then
+                    originalTexts[element] = currentText
+                end
+                
+                local translatedText = translateText(currentText)
+                if translatedText ~= currentText then
+                    element.Text = translatedText
+                    translatedElements[element] = true
+                end
+            end
+        end
+    end)
+end
+
+local function reTranslateAllUI()
+    translatedElements = {}
+    for _, gui in ipairs(game:GetService("CoreGui"):GetDescendants()) do
+        safeTranslateElement(gui)
+    end
+    local player = game:GetService("Players").LocalPlayer
+    if player and player:FindFirstChild("PlayerGui") then
+        for _, gui in ipairs(player.PlayerGui:GetDescendants()) do
+            safeTranslateElement(gui)
+        end
+    end
+end
+
+local function setupSmartListener()
+    local function onTextPropertyChanged(element)
+        if translatedElements[element] then
+            local currentText = element.Text
+            if currentText == originalText or translateText(currentText) == currentText then
+                translatedElements[element] = nil
+                return
+            end
+            
+            local translatedText = translateText(currentText)
+            if translatedText ~= currentText then
+                element.Text = translatedText
+            end
+        else
+            safeTranslateElement(element)
+        end
+    end
+
+    local function addSmartListener(parent)
+        for _, desc in ipairs(parent:GetDescendants()) do
+            safeTranslateElement(desc)
+        end
+        parent.DescendantAdded:Connect(function(descendant)
+            task.wait(0.3)
+            safeTranslateElement(descendant)
+            
+            if descendant:IsA("TextLabel") or descendant:IsA("TextButton") or descendant:IsA("TextBox") then
+                descendant:GetPropertyChangedSignal("Text"):Connect(function()
+                    task.wait(0.1)
+                    onTextPropertyChanged(descendant)
+                end)
+            end
+        end)
+    end
+    
+    pcall(addSmartListener, game:GetService("CoreGui"))
+    local player = game:GetService("Players").LocalPlayer
+    if player and player:FindFirstChild("PlayerGui") then
+        pcall(addSmartListener, player.PlayerGui)
+    end
+end
+
+local function delayedInitialTranslate()
+    task.wait(5)
+    reTranslateAllUI()
+end
+
+task.wait(2)
+setupSmartListener()
+delayedInitialTranslate()
+
+local success, err = pcall(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/BETA-Bite-By-Night-Best-Script-158769"))()
+end)
+
+if not success then
+    warn("加载失败:", err)
+end
